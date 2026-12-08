@@ -1,15 +1,10 @@
-# One-time setup on Windows: clone, back up any existing ~/.claude/CLAUDE.md,
+# One-time setup on Windows: clone, replace ~/.claude/CLAUDE.md,
 # and add a SessionStart hook so every session pulls the latest copy.
 $ErrorActionPreference = 'Stop'
 $dir = Join-Path $HOME 'claude-config'
 if (-not (Test-Path (Join-Path $dir '.git'))) { git clone -q https://github.com/chuck21619/claude-config.git $dir }
 $cd = Join-Path $HOME '.claude'
 New-Item -ItemType Directory -Force $cd | Out-Null
-$f = Join-Path $cd 'CLAUDE.md'
-if ((Test-Path $f) -and ((Get-FileHash $f).Hash -ne (Get-FileHash (Join-Path $dir 'CLAUDE.md')).Hash)) {
-  Copy-Item $f "$f.backup-$(Get-Date -Format yyyyMMddHHmmss)"
-  Write-Host "Backed up your old ~/.claude/CLAUDE.md (copy anything you want into $dir\CLAUDE.md)."
-}
 $sp = Join-Path $cd 'settings.json'
 $s = if ((Test-Path $sp) -and (Get-Item $sp).Length) { Get-Content $sp -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
 if (-not $s.PSObject.Properties['hooks']) { $s | Add-Member hooks ([pscustomobject]@{}) }
