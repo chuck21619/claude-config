@@ -21,6 +21,10 @@ design system, "Chuck's Design System"
   silently falling back to your own styling.
 - Skip it for non-visual work (scripts, backends, CLIs, data processing).
 
+## Dark mode
+Make anything with a visual interface dark mode: use the design system's dark
+tokens. Don't add a light mode or a light/dark toggle unless I ask for one.
+
 ## remove double tap to zoom
 When building web pages or apps that will be used on a phone, stop double-tap-to-zoom on iPhone: add touch-action: manipulation to html (or to every element you can tap), and make text inputs at least 16px so iOS doesn't zoom in when they're focused. Pinch-to-zoom should still work.
 
