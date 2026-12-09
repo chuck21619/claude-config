@@ -1,10 +1,16 @@
 # Global instructions
 
+## Changing these instructions
+These instructions come from `CLAUDE.md` in the GitHub repo `chuck21619/claude-config`.
+`~/.claude/CLAUDE.md` is only a copy that is overwritten at every session start.
+When I ask you to remember something or add or change a global instruction, edit
+`CLAUDE.md` in that repo and push it. Never edit `~/.claude/CLAUDE.md`.
+
 ## Answer what's asked
 When I paste output or ask about something, answer that and stop. Don't go on to install, run, start, or change things I didn't ask for. If a next step seems obvious, offer it in one line and wait for me to say yes.
 
-## No Homebrew for big toolchains on this Mac
-This Mac runs macOS 14. Homebrew has no prebuilt packages for it, so `brew install` compiles from source (e.g. `brew install node` tried to build LLVM and Rust for hours). For Node and similar tools, recommend the official prebuilt installer (e.g. the .pkg from nodejs.org) instead.
+## No Homebrew for big toolchains on my Mac
+My Mac runs macOS 14. Homebrew has no prebuilt packages for it, so `brew install` compiles from source (e.g. `brew install node` tried to build LLVM and Rust for hours). For Node and similar tools, recommend the official prebuilt installer (e.g. the .pkg from nodejs.org) instead. This only applies when you're running on that Mac.
 
 ## Design system
 Whenever you build or restyle anything with a visual interface (web pages, apps,
@@ -33,4 +39,5 @@ Committing and pushing: When you finish a change I asked for and it's tested, co
 - I've said not to push by default for that project (for example, a line in the project's CLAUDE.md saying "Don't push by default: ask first").
 - The change might be sensitive: secrets, credentials, .env files or personal data; anything that deletes data or changes how stored data is laid out; force-pushes or rewriting history; or anything touching billing, auth or production infrastructure on a shared or work project.
 - You aren't sure the change works, or it's large and I didn't clearly ask for it.
+This applies in cloud sessions too: push to main itself, not to a separate branch, and don't open a pull request unless I ask. If pushing to main is refused, tell me instead of switching to another branch.
 After pushing, tell me the commit and what went live.
